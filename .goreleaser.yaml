@@ -1,0 +1,53 @@
+version: 2
+
+project_name: vippsmobilepay-cli
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: vipps
+    main: ./cmd/vipps
+    binary: vipps
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X github.com/happenings-dk/vippsmobilepay-cli/internal/cli.version={{ .Version }}
+
+archives:
+  - id: vipps
+    ids:
+      - vipps
+    # Name parts (os + arch) are what `vipps update` matches on.
+    name_template: "vipps_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: happenings-dk
+    name: vippsmobilepay-cli
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"

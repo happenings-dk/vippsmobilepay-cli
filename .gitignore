@@ -1,0 +1,22 @@
+# Compiled binaries
+/qp
+/quickpaycli
+*.exe
+*.out
+
+# Local config that may hold API keys — never commit
+config.yaml
+config.yml
+.quickpay.yaml
+.quickpay.yml
+*.local.yaml
+
+# Go
+/vendor/
+/dist/
+
+# OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
